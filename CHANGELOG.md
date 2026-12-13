@@ -1,5 +1,13 @@
 # Changelog / Journal des modifications
 
+## 1.0.1
+
+English :
+- Zone tab: skull-level elites now show "??" instead of level "9999".
+
+Français :
+- Onglet Zone : les élites à tête de mort affichent « ?? » au lieu du niveau « 9999 ».
+
 ## 1.0.0
 
 English :

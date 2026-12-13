@@ -302,7 +302,7 @@ local function H(text) return "|cffe8dcc8" .. text .. "|r" end
 local function Grey(text) return "|cffa89c90" .. text .. "|r" end
 local function Tag(sev) return LB:C(sev, "[" .. L.SEV[sev] .. "]") end
 local function eliteSev(lvl, pl)
-  if lvl <= 0 then return 2 end
+  if lvl <= 0 or lvl >= 999 then return 2 end
   if lvl >= pl - 1 then return 2 elseif lvl >= pl - 4 then return 1 end
   return 0
 end
@@ -359,7 +359,8 @@ render[3] = function(self, out)
   local elites = self:ZoneElites(ids)
   if #elites == 0 then tinsert(out, Grey(L.Z_NO_ELITES)) end
   for _, e in ipairs(elites) do
-    local lv = (e[2] <= 0) and "??" or ((e[3] > e[2]) and (e[2] .. "-" .. e[3]) or tostring(e[2]))
+    local skull = (e[2] <= 0 or e[2] >= 999 or e[3] >= 999)
+    local lv = skull and "??" or ((e[3] > e[2]) and (e[2] .. "-" .. e[3]) or tostring(e[2]))
     local kind = (e[4] == 2) and L.R_RAREELITE or L.R_ELITE
     tinsert(out, ("%s [%s] %s  %s"):format(self:C(eliteSev(e[3] > 0 and e[3] or e[2], pl), "•"), lv, self:EliteName(e), Grey(kind)))
   end

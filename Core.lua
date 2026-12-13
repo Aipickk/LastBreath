@@ -2,7 +2,7 @@
 local ADDON, LB = ...
 local L = LB.L
 
-LB.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.0.0"
+LB.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.0.1"
 LB.COLORS = { [0] = { 0.40, 0.82, 0.45 }, [1] = { 1.00, 0.62, 0.18 }, [2] = { 0.93, 0.22, 0.20 } }
 LB.HEX = { [0] = "66d173", [1] = "ff9e2e", [2] = "ee3833" }
 
