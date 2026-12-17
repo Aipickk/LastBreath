@@ -1,5 +1,19 @@
 # Changelog / Journal des modifications
 
+## 1.1.0
+
+English :
+- Hardcore opening date: Blizzard opens WoW Forever Hardcore on 4 February 2027 at 15:00 Pacific time (5 February at 00:00 in Belgium). In training mode, the badge tooltip, the Survival tab and a chat line at login show the date in your computer's time and the days left.
+- Survival tab: new "Hardcore rules" section, from Blizzard's announcement of 16 December 2026: final death (Reincarnation and Soulstone don't bring you back), quests that asked you to die changed, monsters going back to their spot, 24-hour dungeon lockout below level 60, Self-Found mode (no auction house, mail or trading), /makgora duel to the death.
+- Shaman and Warlock tips now say that Reincarnation and Soulstone don't work in Hardcore.
+- What's new window: after each update, the changes open once at login (never in combat, nothing on a fresh install). "Don't show again" box, and /lb news opens it again.
+
+Français :
+- Date d'ouverture du Hardcore : Blizzard ouvre le Hardcore de WoW Forever le 4 février 2027 à 15 h, heure du Pacifique (le 5 février à 0 h en Belgique). En mode entraînement, l'infobulle du badge, l'onglet Survie et une ligne dans le chat à la connexion donnent la date à l'heure de ton ordinateur et les jours qui restent.
+- Onglet Survie : nouvelle partie « Règles du Hardcore », d'après l'annonce de Blizzard du 16 décembre 2026 : mort définitive (Réincarnation et Pierre d'âme ne te ramènent pas), quêtes qui demandaient de mourir modifiées, monstres qui retournent à leur place, donjons bloqués 24 heures sous le niveau 60, mode Self-Found (pas d'hôtel des ventes, de courrier ni d'échanges), duel à mort avec /makgora.
+- Les conseils du Chaman et du Démoniste rappellent que Réincarnation et Pierre d'âme ne marchent pas en Hardcore.
+- Fenêtre des nouveautés : après chaque mise à jour, les changements s'ouvrent une fois à la connexion (jamais en combat, rien sur une installation neuve). Case « Ne plus afficher », et /lb nouveautes la rouvre.
+
 ## 1.0.1
 
 English :

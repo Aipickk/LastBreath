@@ -162,7 +162,8 @@ function LB:CreateWindow()
   badge:EnableMouse(true)
   badge:SetScript("OnEnter", function(s)
     if not LB:IsHardcore() then
-      GameTooltip:SetOwner(s, "ANCHOR_BOTTOM"); GameTooltip:SetText(L.BADGE_TRAIN_TIP, 1, 1, 1, 1, true); GameTooltip:Show()
+      GameTooltip:SetOwner(s, "ANCHOR_BOTTOM"); GameTooltip:SetText(L.BADGE_TRAIN_TIP, 1, 1, 1, 1, true)
+      GameTooltip:AddLine(LB:HardcoreDateText(), 1, 0.62, 0.18, true); GameTooltip:Show()
     end
   end)
   badge:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -384,6 +385,10 @@ render[4] = function(self, out)
 end
 
 render[5] = function(self, out)
+  tinsert(out, H(L.S_RULES))
+  tinsert(out, Grey(self:HardcoreDateText()))
+  for _, t in ipairs(L.S_RULES_LIST) do tinsert(out, "|cffd9442f-|r " .. t) end
+  tinsert(out, " ")
   tinsert(out, H(L.S_GENERAL))
   for _, t in ipairs(L.S_TIPS) do tinsert(out, "|cffd9442f-|r " .. t) end
   tinsert(out, " ")
@@ -546,6 +551,7 @@ function LB:CreateMinimapButton()
 end
 
 function LB:ResetPositions()
+  if LB.ResetNewsPosition then LB.ResetNewsPosition() end
   self.db.window = nil
   self.db.minimap.angle = 215
   self.db.minimap.hide = false

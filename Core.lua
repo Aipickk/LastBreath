@@ -2,7 +2,7 @@
 local ADDON, LB = ...
 local L = LB.L
 
-LB.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.0.1"
+LB.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.1.0"
 LB.COLORS = { [0] = { 0.40, 0.82, 0.45 }, [1] = { 1.00, 0.62, 0.18 }, [2] = { 0.93, 0.22, 0.20 } }
 LB.HEX = { [0] = "66d173", [1] = "ff9e2e", [2] = "ee3833" }
 
@@ -37,6 +37,19 @@ function LB:IsHardcore()
     if ok and not isSecret(v) and v == true then return true end
   end
   return false
+end
+
+-- Ouverture du Hardcore annoncée par Blizzard le 16/12/2026 :
+-- 4 février 2027 à 15 h (heure du Pacifique) = 23 h UTC.
+LB.HC_OPEN_TIME = 1801782000
+
+function LB:HardcoreDateText()
+  local t = self.HC_OPEN_TIME
+  local when = date(self.isFR and "%d/%m/%Y à %H:%M" or "%Y-%m-%d %H:%M", t)
+  local left = t - time()
+  if left <= 0 then return L.HC_IS_OPEN:format(when) end
+  local days = math.floor(left / 86400)
+  return L.HC_OPEN_AT:format(when, days >= 1 and L.HC_IN_DAYS:format(days) or L.HC_TOMORROW)
 end
 
 function LB:FactionFlag()
@@ -489,7 +502,11 @@ ev:SetScript("OnEvent", function(_, event, ...)
     LB:RunCheckup()
     if LB.UpdateBadge then LB:UpdateBadge() end
     LB:OnZoneChanged()
-    if not LB.greeted then LB.greeted = true; LB:Print(L.LOADED) end
+    if not LB.greeted then
+      LB.greeted = true
+      LB:Print(L.LOADED)
+      if not LB:IsHardcore() and time() < LB.HC_OPEN_TIME then LB:Print(LB:HardcoreDateText()) end
+    end
   elseif event == "ZONE_CHANGED_NEW_AREA" then
     LB:OnZoneChanged()
   elseif event == "QUEST_DETAIL" then
@@ -528,5 +545,9 @@ SlashCmdList.LASTBREATH = function(msg)
   msg = strlower(strtrim(msg or ""))
   if msg == "reset" then LB:ResetPositions(); LB:Print(L.RESET_DONE); return end
   if msg == "help" or msg == "aide" then LB:Print(L.O_COMMANDS); return end
+  if msg == "news" or msg == "nouveautes" or msg == "nouveautés" then
+    if LB.ToggleNews then LB.ToggleNews() end
+    return
+  end
   if TABS[msg] then LB:OpenTab(TABS[msg]) else LB:ToggleWindow() end
 end

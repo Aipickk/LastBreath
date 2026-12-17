@@ -4,12 +4,13 @@
 ## Notes: Hardcore companion for WoW Forever: warns you about deadly quests, elites and risky situations BEFORE it is too late.
 ## Notes-frFR: Compagnon Hardcore pour WoW Forever : te prévient des quêtes mortelles, des élites et des situations à risque AVANT qu'il soit trop tard.
 ## Author: Aipickk
-## Version: 1.0.1
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\LastBreath\Media\icon
 ## SavedVariables: LastBreathDB
 ## SavedVariablesPerCharacter: LastBreathCharDB
 ## X-Website: https://github.com/Aipickk/LastBreath
 
+News.lua
 Locales.lua
 Data.lua
 Core.lua
